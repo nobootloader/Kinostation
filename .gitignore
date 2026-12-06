@@ -30,3 +30,8 @@ Dockerfile
 .dockerignore
 # dotenv environment variables file
 .env
+
+# IaC
+.terraform.*
+.terraform/
+terraform.tfstate
