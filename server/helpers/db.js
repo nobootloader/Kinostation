@@ -26,16 +26,21 @@ if (isProduction) {
 
 const { Pool } = pkg;
 
+const poolConfig = {
+  max: 5,
+  min: 0,
+  idleTimeoutMillis: 30_000,
+  maxLifetimeSeconds: 1800,
+  connectionTimeoutMillis: 10_000,
+};
+
 let openDb;
 
 if (isProduction) {
   openDb = () => {
     return new Pool({
-      user: process.env.DB_USER,
-      host: process.env.DB_HOST,
-      database: process.env.DB_NAME,
-      password: process.env.DB_PASSWORD,
-      port: process.env.DB_PORT,
+      connectionString: process.env.DATABASE_URL,
+      ... poolConfig,
     });
   };
 
@@ -47,6 +52,7 @@ if (isProduction) {
       database: process.env.NODE_ENV === "development" ? process.env.DB_NAME : process.env.TEST_DB_NAME,
       password: process.env.DB_PASSWORD,
       port: process.env.NODE_ENV === "development" ? process.env.DB_PORT : process.env.TEST_DB_PORT,
+      ... poolConfig,
     });
   };
 }

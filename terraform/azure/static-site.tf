@@ -5,7 +5,6 @@ locals {
   repository    = "kinostation"
   app_secrets = {
     REACT_APP_API_URL               = "https://${azurerm_linux_web_app.backend.default_hostname}"
-    REACT_APP_FRONT_URL             = "https://${azurerm_static_web_app.frontend.default_host_name}"
     REACT_APP_TMDB_API_KEY          = var.react_app_tmdb_api_key
     AZURE_STATIC_WEB_APPS_API_TOKEN = azurerm_static_web_app.frontend.api_key
   }

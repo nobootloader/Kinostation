@@ -13,7 +13,6 @@ function UserPage() {
   const navigate = useNavigate();
   const url = process.env.REACT_APP_API_URL
   const TMDB_API_KEY = process.env.REACT_APP_TMDB_API_KEY;
-  const frontURL = process.env.REACT_APP_FRONT_URL;
   useEffect(() => {
     const storedUser = sessionStorage.getItem('user');
     if (storedUser) {
@@ -88,7 +87,7 @@ function UserPage() {
   const handleShareFavorites = () => {
     if (user) {
       
-      const shareUrl = frontURL +`/publicFavorites/${user.users_id}`;
+      const shareUrl = `${window.location.origin}/publicFavorites/${user.users_id}`;
       navigator.clipboard.writeText(shareUrl).then(() => {
         toast.success('Favorites URL copied to clipboard!');
       }).catch((error) => console.error('Error copying URL:', error));
