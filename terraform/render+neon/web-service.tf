@@ -1,0 +1,28 @@
+resource "render_web_service" "backend" {
+  name               = local.backend_name
+  plan               = "free"
+  region             = "singapore"
+  start_command      = "npm start"
+  pre_deploy_command = "echo 'hello world'"
+  environment_id     = render_project.kinostation.environments["production"].id
+  runtime_source = {
+    native_runtime = {
+      auto_deploy    = true
+      branch         = var.branch
+      build_command  = "npm install"
+      root_directory = "server"
+      repo_url       = var.github_repo
+      runtime        = "node"
+    }
+  }
+
+  env_vars = {
+    DATABASE_URL = {
+      value = var.database_connection_string
+    }
+
+    NODE_ENV = {
+      value = var.environment
+    }
+  }
+}
