@@ -34,4 +34,5 @@ Dockerfile
 # IaC
 .terraform.*
 .terraform/
-terraform.tfstate
+terraform.*
+*.tfvars
