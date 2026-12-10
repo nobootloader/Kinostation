@@ -4,8 +4,8 @@ import "./Categories.scss";
 import { useNavigate } from "react-router-dom";
 
 function Categories({ setSelectedMovie }) {
-  const TMDB_API_KEY = process.env.REACT_APP_TMDB_API_KEY;
-  const BASE_URL = process.env.REACT_APP_API_URL + "/movie";
+  const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+  const BASE_URL = import.meta.env.VITE_API_URL + "/movie";
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [popularMovies, setPopularMovies] = useState([]);
   const [topRatedMovies, setTopRatedMovies] = useState([]);
@@ -57,9 +57,17 @@ function Categories({ setSelectedMovie }) {
         const popularResponse = await axios.get(BASE_URL + "/popular");
         const topRatedResponse = await axios.get(BASE_URL + "/toprated");
 
-        setTrendingMovies(trendingResponse.data.slice(0, 20));
-        setPopularMovies(popularResponse.data.slice(0, 20));
-        setTopRatedMovies(topRatedResponse.data.slice(0, 20));
+        const updateMovies = (response, setMovies, category) => {
+          if (!Array.isArray(response.data)) {
+            console.error(`Invalid ${category} movies response: expected an array.`);
+            return;
+          }
+          setMovies(response.data.slice(0, 20));
+        };
+
+        updateMovies(trendingResponse, setTrendingMovies, "trending");
+        updateMovies(popularResponse, setPopularMovies, "popular");
+        updateMovies(topRatedResponse, setTopRatedMovies, "top rated");
       } catch (error) {
         console.error("Error fetching movie data:", error);
       }

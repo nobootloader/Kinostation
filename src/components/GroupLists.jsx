@@ -10,9 +10,13 @@ function GroupLists() {
     useEffect(() => {
         const fetchGroups = async () => {
             try {
-                const response = await axios.get(`${process.env.REACT_APP_API_URL}/groups`);
+                const response = await axios.get(`${import.meta.env.VITE_API_URL}/groups`);
+                if (!Array.isArray(response.data)) {
+                    console.error("Invalid groups response: expected an array.");
+                    setGroups([]);
+                    return;
+                }
                 setGroups(response.data);
-                
             } catch (error) {
                 console.error("Error fetching groups:", error);
             }

@@ -12,7 +12,7 @@ const Notifications = () => {
   const [successMessage, setSuccessMessage] = useState(""); 
 
 
-  const url = process.env.REACT_APP_API_URL
+  const url = import.meta.env.VITE_API_URL
 
   //for testing 
   // localStorage.removeItem("handledNotifications");

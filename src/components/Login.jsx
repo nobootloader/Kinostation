@@ -6,7 +6,7 @@ import axios from 'axios';
 import { jwtDecode } from "jwt-decode";
 import toast from 'react-hot-toast';
 
-const url = process.env.REACT_APP_API_URL
+const url = import.meta.env.VITE_API_URL
 function Login() {
 
     const [user, setUser] = useState(null);

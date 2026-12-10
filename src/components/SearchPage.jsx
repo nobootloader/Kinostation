@@ -8,7 +8,7 @@ const SearchPage = ({ setSelectedMovie }) => {
   const [isTyping, setIsTyping] = useState(false);
   const [ratingOrder, setRatingOrder] = useState(null);
   const [releaseDateOrder, setReleaseDateOrder] = useState(null);
-  const url = process.env.REACT_APP_API_URL
+  const url = import.meta.env.VITE_API_URL
   const location = useLocation();
   const query = new URLSearchParams(location.search).get('query');
   

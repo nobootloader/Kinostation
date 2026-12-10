@@ -10,7 +10,7 @@ function ResetPassword() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
-    const url = process.env.REACT_APP_API_URL;
+    const url = import.meta.env.VITE_API_URL;
 
     const resetPassword = async (e) => {
         e.preventDefault();

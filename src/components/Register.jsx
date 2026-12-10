@@ -8,7 +8,7 @@ import toast  from 'react-hot-toast';
 
 function Register() {
     const navigate = useNavigate();
-    const url = process.env.REACT_APP_API_URL    
+    const url = import.meta.env.VITE_API_URL    
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');

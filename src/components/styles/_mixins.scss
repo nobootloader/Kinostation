@@ -1,3 +1,6 @@
+@use "variables";
+
+@use "sass:color";
 // _mixins.scss
 @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&display=swap');
 
@@ -9,12 +12,12 @@
   // Mixin for button hover effect
   @mixin button-hover-effect {
     &:hover {
-      background-color: $button-hover-bg;
+      background-color: variables.$button-hover-bg;
     }
   }
   
   // Mixin for font settings
-  @mixin font-settings($color: $text-light, $size: 16px, $weight: normal) {
+  @mixin font-settings($color: variables.$text-light, $size: 16px, $weight: normal) {
     font-family: 'Red Hat Display', sans-serif;
     color: $color;
     font-size: $size;
@@ -33,7 +36,7 @@
     background-position: center center;
   }
 
-  @mixin hover-button($primary: $primary-color, $hover: $button-hover-bg, $text: $button-text, $radius: $border-radius, $shadow-opacity: 0.25) {
+  @mixin hover-button($primary: variables.$primary-color, $hover: variables.$button-hover-bg, $text: variables.$button-text, $radius: variables.$border-radius, $shadow-opacity: 0.25) {
     position: relative;
     border: none;
     background: transparent;
@@ -64,10 +67,10 @@
       border-radius: $radius;
       background: linear-gradient(
         to left,
-        darken($primary, 16%) 0%,
+        color.adjust($primary, $lightness: -16%) 0%,
         $primary 8%,
         $primary 92%,
-        darken($primary, 16%) 100%
+        color.adjust($primary, $lightness: -16%) 100%
       );
     }
   

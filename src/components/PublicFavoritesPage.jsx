@@ -12,8 +12,8 @@ function PublicFavoritesPage() {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const TMDB_API_KEY = process.env.REACT_APP_TMDB_API_KEY;
-  const url = process.env.REACT_APP_API_URL
+  const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+  const url = import.meta.env.VITE_API_URL
   useEffect(() => {
     fetchPublicFavorites(userId);
   }, [userId]);

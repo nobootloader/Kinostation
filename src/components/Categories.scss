@@ -1,5 +1,6 @@
-@import "./styles/variables.scss";
-@import "./styles/mixins.scss";
+@use "sass:color";
+@use "styles/variables.scss";
+@use "styles/mixins.scss";
 @import '@fortawesome/fontawesome-free/css/all.css';
 
 .category-container {
@@ -13,13 +14,13 @@
 .categories {
   display: flex;
   flex-direction: column;
-  color: $text-light;
+  color: variables.$text-light;
   text-align: center;
 
   > h1 {
     padding: 5px;
     margin: 5px;
-    @include font-settings($text-light, 2rem, bold);
+    @include mixins.font-settings(variables.$text-light, 2rem, bold);
   }
 
   .scroll-container {
@@ -64,8 +65,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: $primary-color;
-    color: $text-light;
+    background-color: variables.$primary-color;
+    color: variables.$text-light;
     border: none;
     padding: 10px;
     cursor: pointer;
@@ -74,7 +75,7 @@
     border-radius: 50%;
 
     &:hover {
-      background-color: darken($primary-color, 10%);
+      background-color: color.adjust(variables.$primary-color, $lightness: -10%);
     }
 
     &.back {
@@ -119,7 +120,7 @@
 }
 
 .MovieCard {
-  background-color: $secondary-color;
+  background-color: variables.$secondary-color;
   border-radius: 15px;
   overflow: hidden;
   display: flex;
@@ -146,7 +147,7 @@
       height: 100%;
       border-radius: inherit;
       background-color: black;
-      @include bgConfig;
+      @include mixins.bgConfig;
     }
 
     &:hover::before {
@@ -170,13 +171,13 @@
     z-index: 2; /* Ensures it remains above the logo hover effect */
 
     h3 {
-      @include font-settings($text-light, 1rem, bold);
+      @include mixins.font-settings(variables.$text-light, 1rem, bold);
     }
 
     p {
       padding: 0.2rem;
       text-align: center;
-      @include font-settings($text-light, 0.8rem);
+      @include mixins.font-settings(variables.$text-light, 0.8rem);
     }
   }
 }
@@ -194,16 +195,16 @@
       object-position: center;
       border-radius: inherit;
       background-color: black;
-      @include bgConfig;
+      @include mixins.bgConfig;
     }
 
     .MovieCard_title {
       h3 {
-        @include font-settings($text-light, 0.8rem, bold);
+        @include mixins.font-settings(variables.$text-light, 0.8rem, bold);
       }
 
       p {
-        @include font-settings($text-light, 0.6rem);
+        @include mixins.font-settings(variables.$text-light, 0.6rem);
       }
     }
   }
@@ -220,16 +221,16 @@
       object-position: center;
       border-radius: inherit;
       background-color: black;
-      @include bgConfig;
+      @include mixins.bgConfig;
     }
 
     .MovieCard_title {
       h3 {
-        @include font-settings($text-light, 1rem, bold);
+        @include mixins.font-settings(variables.$text-light, 1rem, bold);
       }
 
       p {
-        @include font-settings($text-light, 0.8rem);
+        @include mixins.font-settings(variables.$text-light, 0.8rem);
       }
     }
   }

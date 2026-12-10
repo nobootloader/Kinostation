@@ -2,7 +2,7 @@ import axios from "axios";
 import "./Reviews.css";
 import { useState, useEffect } from "react";
 
-const url = process.env.REACT_APP_API_URL;
+const url = import.meta.env.VITE_API_URL;
 
 function Reviews() {
   const [reviews, setReviews] = useState([]);
@@ -14,6 +14,7 @@ function Reviews() {
       .then(response => {
         
         setReviews(response.data);
+        console.log(response.data)
       }).catch(error => {
         alert(error.response?.data?.error || error);
       });

@@ -4,7 +4,7 @@ import "./Creategroup.css";
 import axios from "axios";
 
 function CreateGroup() {
-  const url = process.env.REACT_APP_API_URL;
+  const url = import.meta.env.VITE_API_URL;
   const navigate = useNavigate();
 
   const nameRef = useRef();

@@ -5,7 +5,6 @@ import { FaSearch } from "react-icons/fa";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import axios from "axios";
 import { BiSolidCoffee } from 'react-icons/bi';
-import XMLParser from 'react-xml-parser';
 import { useNavigate } from 'react-router-dom';
 import { FaBars } from "react-icons/fa";
 
@@ -15,10 +14,9 @@ function Header( { setSelectedMovie }) {
     const navigate = useNavigate();
     const [query, setQuery] = useState('');
     const [results, setResults] = useState([]);
-    const [showtimes, setShowtimes] = useState(new Set());
     const [isTyping, setIsTyping] = useState(false);
     const [showResults, setShowResults] = useState(false);  // Controls the visibility of search results
-    const url = process.env.REACT_APP_API_URL
+    const url = import.meta.env.VITE_API_URL
     const [burgerMenuIsOpen, setBurgerMenuIsOpen] = useState(false);
 
     const toggleBurgerMenu = () => {
@@ -31,22 +29,6 @@ function Header( { setSelectedMovie }) {
         navigate(`/MoviePage/${movie.id}`);  // Navigate to the MoviePage with movieId in the URL
         setQuery('');
     };
-
-    // Function to fetch and parse showtimes from Finnkino
-    const fetchShowtimes = async () => {
-        try {
-            const response = await axios.get("https://www.finnkino.fi/xml/Schedule");
-            const xml = new XMLParser().parseFromString(response.data);
-            const showtimeMovies = xml.getElementsByTagName('Title').map(node => node.value);
-            setShowtimes(new Set(showtimeMovies));
-        } catch (error) {
-            console.error("Error fetching showtimes:", error);
-        }
-    };
-
-    useEffect(() => {
-        fetchShowtimes();
-    }, []);
 
     useEffect(() => {
         if (query.length === 0) {
@@ -112,7 +94,7 @@ function Header( { setSelectedMovie }) {
                     window.location.href = '/';}
                 }>
                     <BiSolidCoffee className='logoIcon'/>
-                    <h1>Movie App</h1>
+                    <h1>Kinostation</h1>
                 </div>
                 <nav>
                     <ul>
@@ -166,7 +148,7 @@ function Header( { setSelectedMovie }) {
                     onClick={() => handleMovieClick(movie)}
                     >
                         <p>
-                            {movie.title} {showtimes.has(movie.title) && <span className='showtime'>(Showtime)</span>}
+                            {movie.title}
                         </p>
                     </div>
                 ))}

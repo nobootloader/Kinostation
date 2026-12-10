@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import "./MoviePage.css";
 import { MdFavoriteBorder } from "react-icons/md";
-import XMLParser from "react-xml-parser";
 import { IoMdAdd } from "react-icons/io";
 import { MdGroups } from "react-icons/md";
 import { FaPencil } from "react-icons/fa6";
@@ -14,11 +13,9 @@ import toast from "react-hot-toast";
 function MoviePage() {
   const { movieId } = useParams();
   const [movie, setMovie] = useState(null);
-  const BASE_URL = process.env.REACT_APP_API_URL + "/movie";
-  const url = process.env.REACT_APP_API_URL
+  const BASE_URL = import.meta.env.VITE_API_URL + "/movie";
+  const url = import.meta.env.VITE_API_URL
   const [activeTab, setActiveTab] = useState("showtimes");
-  const [showtimes, setShowtimes] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [writeReview, setWriteReview] = useState("");
   const [starReview, setStarReview] = useState("");
   const [reviews, setReviews] = useState([]);
@@ -45,35 +42,6 @@ function MoviePage() {
 
     fetchMovie();
   }, [movieId]);
-
-  // Fetch showtimes
-  useEffect(() => {
-    const fetchShowtimes = async () => {
-      if (!movie) return; // Early return if movie is not set
-      try {
-        const response = await fetch("https://www.finnkino.fi/xml/Schedule/");
-        const xmlText = await response.text();
-        const xml = new XMLParser().parseFromString(xmlText);
-
-        const movieShowtimes = xml
-          .getElementsByTagName("Show")
-          .filter((showtime) => {
-            const showtimeTitle = showtime
-              .getElementsByTagName("Title")[0]
-              .value.toLowerCase();
-            return showtimeTitle === movie.title.toLowerCase();
-          });
-
-        setShowtimes(movieShowtimes);
-      } catch (error) {
-        console.error("Error fetching showtimes:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchShowtimes();
-  }, [movie]);
 
   // Fetch reviews
     const fetchReviews = async () => {
@@ -329,24 +297,7 @@ function MoviePage() {
       {activeTab === 'showtimes' && (
         <div className="showtimes">
           <h1>Showtimes</h1>
-          {loading ? (
-            <p>Loading showtimes...</p>
-          ) : showtimes.length > 0 ? (
-            <div className="theatres">
-              {showtimes.map((showtime, index) => (
-                <div className="theatre" key={index}>
-                  <h3>{showtime.getElementsByTagName('Theatre')[0].value}</h3>
-                  <p>Location: {showtime.getElementsByTagName('TheatreAndAuditorium')[0].value}</p>
-                  <p>Showtime: {showtime.getElementsByTagName('dttmShowStart')[0].value}</p>
-                  <a href="https://www.finnkino.fi/" target="_blank" rel="noopener noreferrer">
-                  <button>Tickets</button>
-                 </a>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p>No showtimes available for this movie</p>
-          )}
+          <p>Showtimes are unavailable because the Finnkino schedule data source is no longer in use.</p>
         </div>
       )}
 

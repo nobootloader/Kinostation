@@ -1,5 +1,5 @@
-@import "./styles/variables.scss";
-@import "./styles/mixins.scss";
+@use "styles/variables.scss";
+@use "styles/mixins.scss";
 @import '@fortawesome/fontawesome-free/css/all.css';
 
 .group-list-item {
@@ -16,16 +16,16 @@
         align-items: center;
         width: 86%;
         margin: 0 auto;
-        @include font-settings($color: $text-light, $size: 2rem, $weight: bold);
+        @include mixins.font-settings($color: variables.$text-light, $size: 2rem, $weight: bold);
 
         .creategroup-button {
             cursor: pointer;
-            background:linear-gradient(to right, $secondary-color, $button-color);
+            background:linear-gradient(to right, variables.$secondary-color, variables.$button-color);
             padding: 10px 30px;
             border-radius: 10px;
             text-align: center;
             display: inline-block;
-            @include font-settings($color: $text-light, $size: 1rem, $weight: bold);
+            @include mixins.font-settings($color: variables.$text-light, $size: 1rem, $weight: bold);
             &:hover {
                transform: scale(1.05);
             }
@@ -44,7 +44,7 @@
     }
 
     .groupList-card {
-        background-color: $secondary-color;
+        background-color: variables.$secondary-color;
         border-radius: 15px;
         overflow: hidden;
         display: flex;
@@ -62,14 +62,14 @@
 
         .groupList-card-title {
             padding: 20px;
-            @include font-settings($color: $text-light, $size: 1.5rem, $weight: bold);
+            @include mixins.font-settings($color: variables.$text-light, $size: 1.5rem, $weight: bold);
         }
 
         .subscription {
             text-align: left;
             background: linear-gradient(to top, rgba(127, 127, 127, 0.7), rgba(0, 0, 0, 0));
             padding: 10px;
-            @include font-settings($color: $text-light, $size: 1rem, $weight: bold);
+            @include mixins.font-settings($color: variables.$text-light, $size: 1rem, $weight: bold);
         }
     }
 }

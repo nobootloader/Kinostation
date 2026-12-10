@@ -25,7 +25,7 @@ function GroupPage() {
         const fetchGroup = async () => {
             try {
                 const response = await axios.get(
-                    `${process.env.REACT_APP_API_URL}/groups/${groupId}`
+                    `${import.meta.env.VITE_API_URL}/groups/${groupId}`
                 );
                 setGroup(response.data);
             } catch (error) {
@@ -40,7 +40,7 @@ function GroupPage() {
         const fetchMembers = async () => {
             try {
                 const response = await axios.get(
-                    `${process.env.REACT_APP_API_URL}/groups/group_id/${groupId}/members`
+                    `${import.meta.env.VITE_API_URL}/groups/group_id/${groupId}/members`
                 );
                 setMembers(response.data.members); // Assuming the response contains a `members` array
 
@@ -66,7 +66,7 @@ function GroupPage() {
         const fetchMovies = async () => {
             try {
                 const response = await axios.get(
-                    `${process.env.REACT_APP_API_URL}/groups/${groupId}/movies`
+                    `${import.meta.env.VITE_API_URL}/groups/${groupId}/movies`
                 );
                 setMovies(response.data); // Assuming the response is an array
             } catch (error) {
@@ -82,7 +82,7 @@ function GroupPage() {
         const fetchAllReviews = async () => {
             try {
                 const response = await axios.get(
-                    `${process.env.REACT_APP_API_URL}/groups/${groupId}/reviews`
+                    `${import.meta.env.VITE_API_URL}/groups/${groupId}/reviews`
                 );
                 
                 setAllReviews(response.data);
@@ -106,7 +106,7 @@ function GroupPage() {
     const handleJoinGroup = async () => {
         try {
             const response = await axios.post(
-                `${process.env.REACT_APP_API_URL}/notification/group_id/${groupId}/join`,
+                `${import.meta.env.VITE_API_URL}/notification/group_id/${groupId}/join`,
                 { users_id: user.users_id }
             );
             toast.success("Join request sent successfully.");
@@ -120,7 +120,7 @@ function GroupPage() {
     const handleLeaveGroup = async () => {
         try {
             await axios.delete(
-                `${process.env.REACT_APP_API_URL}/groups/leave/${groupId}/member/${user.users_id}`
+                `${import.meta.env.VITE_API_URL}/groups/leave/${groupId}/member/${user.users_id}`
             );
             toast.success("You have successfully left the group.");
             setIsMember(false);
@@ -134,7 +134,7 @@ function GroupPage() {
     // Handle deleting the group
     const handleDeleteGroup = async () => {
         try {
-            await axios.delete(`${process.env.REACT_APP_API_URL}/groups/${groupId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/groups/${groupId}`, {
                 data: { user_id: user.users_id },
             });
             alert("Group deleted successfully!");
@@ -149,7 +149,7 @@ function GroupPage() {
     const handleRemoveMember = async (memberId) => {
         try {
             await axios.delete(
-                `${process.env.REACT_APP_API_URL}/groups/${groupId}/member/${memberId}`,
+                `${import.meta.env.VITE_API_URL}/groups/${groupId}/member/${memberId}`,
                 { data: { user_id: user.users_id } }
             );
             toast.success("Member removed successfully.");
@@ -170,7 +170,7 @@ function GroupPage() {
         }
 
         try {
-            const reviewData = await axios.post(`${process.env.REACT_APP_API_URL}/groups/addReviewToGroupMovie`, {
+            const reviewData = await axios.post(`${import.meta.env.VITE_API_URL}/groups/addReviewToGroupMovie`, {
                 group_id: groupId,
                 movie_id,
                 review,
