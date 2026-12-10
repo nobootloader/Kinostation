@@ -2,7 +2,7 @@ import { pool } from "../helpers/db.js";
 import { Router } from "express";
 import { compare, hash } from 'bcrypt';
 import jwt from "jsonwebtoken";
-import nodemailer from 'nodemailer';
+
 import { ApiError } from "../helpers/ApiError.js"
 
 const router = Router();

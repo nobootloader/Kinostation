@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:alpine
+    image: postgres:19
     container_name: movie_db
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -9,10 +9,11 @@ services:
     ports:
       - ${DB_PORT}:${DB_CONTAINER_OUT_PORT}
     volumes:
-      - movie_db_data:/var/lib/postgresql/data
+      - movie_db_data:/var/lib/postgresql
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql:ro
 
   test_db:
-    image: postgres:alpine
+    image: postgres:19
     container_name: movie_test_db
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -21,7 +22,8 @@ services:
     ports:
       - ${TEST_DB_PORT}:${DB_CONTAINER_OUT_PORT}
     volumes:
-      - test_db_data:/var/lib/postgresql/data
+      - test_db_data:/var/lib/postgresql
+      - ./test.sql:/docker-entrypoint-initdb.d/test.sql:ro
 volumes:
   movie_db_data:
   test_db_data:
