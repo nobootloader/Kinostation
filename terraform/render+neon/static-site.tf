@@ -8,6 +8,14 @@ resource "render_static_site" "frontend" {
   root_directory = "src"
   auto_deploy    = true
   environment_id = render_project.kinostation.environments["production"].id
+
+  routes = [
+    {
+      source      = "/*"
+      destination = "/index.html"
+      type        = "rewrite"
+    }
+  ]
   env_vars = {
     VITE_API_URL = {
       value = render_web_service.backend.url
