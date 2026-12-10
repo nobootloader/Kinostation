@@ -1,4 +1,4 @@
-# KinoStation 🎥
+# KinoStation
 >[!WARNING]
 >The production prototype can take up to a minute to start up due to the limitations of the plan used for hosting services. Please wait patiently.
 
@@ -111,9 +111,6 @@ npm run test
 2. Save your required account information to your environment according to [Neon](https://registry.terraform.io/providers/neondatabase/neon/latest/docs) and [Render](https://registry.terraform.io/providers/render-oss/render/latest/docs) Terraform providers.
 3. Run `terraform apply -var-file=secrets.tfvars`
 4. Review the information and type in "yes"
-
-## Demo/Preview
-https://kinostation-production-frontend.onrender.com/
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more information.
