@@ -10,6 +10,8 @@ The project works as intended but there are some issues that have not been fixed
 ## Overview
 Discover movies with detailed info, and ratings. Share your thoughts, rate films, and connect with fellow fans in interactive groups. Use filters to explore new titles, create favorite lists, and personalize your cinema experience. Perfect for every movie lover, this app brings everything you need for your fun movie journey, and you can you use it on your smartphone, tablet, or PC!
 
+The main features of the project are powered by a third-party `API` of `The Movie DataBase` [(TMDB)](https://developer.themoviedb.org/docs/getting-started). This projects always aims to be compliant to the user policy of the TMDB API service.
+
 ## Technologies
 - `ReactJs`
 - `NodeJs`
@@ -91,7 +93,8 @@ To run the project in your local environment, follow these steps:
 
 ## Testing the Project
 
-To start docker container use
+To run the tests successfully the environment variable `NODE_ENV` is needs to be to `development`.
+To start docker container use:
 ```sh
 docker compose up -d
 ```
