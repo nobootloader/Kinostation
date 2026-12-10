@@ -109,8 +109,9 @@ npm run test
 ## Deploying Infrastructure With Terraform
 1. Register and login with an account to Neon and Render
 2. Save your required account information to your environment according to [Neon](https://registry.terraform.io/providers/neondatabase/neon/latest/docs) and [Render](https://registry.terraform.io/providers/render-oss/render/latest/docs) Terraform providers.
-3. Run `terraform apply -var-file=secrets.tfvars`
-4. Review the information and type in "yes"
+3. Fill the required environment variables according to `secrets.tfvars.example`
+4. Run `terraform apply -var-file=secrets.tfvars`
+5. Review the information and type in "yes"
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more information.
