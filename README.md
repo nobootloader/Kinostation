@@ -1,101 +1,93 @@
 # KinoStation 🎥
+>[!WARNING]
+>The production prototype can take up to a minute to start up due to the limitations of the plan used for hosting services. Please wait patiently.
 
-## Notice
-This repository is a fork of the original project that was done in a group. The backlog and demonsration of agile project management abilities can be found [here](https://github.com/orgs/Group-12-Org/projects/2)
+## Backround
+This repository is a stand-alone fork of my [school group project](https://github.com/Group-12-Org/Movie-App), containing many additions concerning management and maintenance of the project and providing a production prototype. The past backlog and demonstration of agile project management abilities can be found in the [Scrum Board](https://github.com/orgs/Group-12-Org/projects/2) of the group project.
 
-## 📖 Overview
-Discover movies with detailed info, and ratings. Share your thoughts, rate films, and connect with fellow fans in interactive groups. Use filters to explore new titles, create favorite lists, and personalize your cinema experience. Perfect for every movie lover, this app brings everything you need for a seamless and fun movie journey!
+The project works as intended but there are some issues that have not been fixed at the time of writing this, as most of the code has been left as it was because this repository exists mainly to showcase the abilities of creating software and knowledge of software development processes. Some of it may be fixed or refactored eventually. Potential ways to improve, scale, and maintain the project more efficiently are also discussed in this document. 
 
-## ⚡ Technologies
+## Overview
+Discover movies with detailed info, and ratings. Share your thoughts, rate films, and connect with fellow fans in interactive groups. Use filters to explore new titles, create favorite lists, and personalize your cinema experience. Perfect for every movie lover, this app brings everything you need for your fun movie journey, and you can you use it on your smartphone, tablet, or PC!
+
+## Technologies
 - `ReactJs`
 - `NodeJs`
 - `JavaScript`
 - `PostgreSQL`
 - `CSS / SCSS`
 - `Docker`
+- `Terraform`
 
-## 🧑‍🤝‍🧑 Team Members
-- [Mostafa Trahim]() : Scrum Master | FrontEnd Development
-- [Erik Markula]() : BackEnd Development | DevOps
-- [Xuanyu Liu]() : BackEnd Development
-- [Zhiying Huang]() : FrontEnd Development | UI/UX Design
-- [Bao Nguyen]() : FrontEnd Development
-- [Bibek ]() : BackEnd Development
+## Features
 
-## 🌟 Features
+- **Responsive Design**: The application is fully responsive and works on most screen sizes.
+- **Movies Browsing**: Users can browse and Movies with detailed information
+- **Search**: Users can search for movies.
+- **Reviews**: Users can rate and review movies.
+- **Groups**: Users can create or join groups, and share movies with their group.
+- **Favorites**: Users can add movies to their favorites list and share their favorite list.
+- **Filters**: Users can filter movies by genre, rating, and more.
+- **User Authentication**: Users can sign up and login to the application.
 
-- **🔐 User Authentication**: Users can sign up and login to the application.
-- **🎬 Movies Browsing**: Users can browse and Movies with detailed information
-- **🔍 Search**: Users can search for movies.
-- **✍🏻 Reviews**: Users can rate and review movies.
-- **👥 Groups**: Users can create and join groups.
-- **❤️ Favorites**: Users can add movies to their favorites list.
-- **☰ Filters**: Users can filter movies by genre, rating, and more.
-- **🎨 Responsive Design**: The application is fully responsive and works on all devices.
+## Application Architecture
 
+### Frontend
+Developed using `React.js` and some `React` libraries such as `react-hot-toast`, focusing on a responsive and intuitive user interface. Routing is implemented using the `react-router` framework and application code is compiled using `Vite`. Production prototype is deployed using [Render](https://render.com/)
 
-<!-- ## 💭 Process -->
+### Backend
+Built using `Node.js` and `Express` to create a backend layer for the project with a `RESTful` architecture, providing a fast and easy to maintain codebase. Production prototype is deployed using [Render](https://render.com/)
 
-## 🏗️ Application Architecture
+### Database
+[PostgreSQLl](https://www.postgresql.org/) is used for database functionalities of the project. Production prototype is deployed using [Neon](https://neon.com/), as they provide a semi-permanent database for free.
 
-**⚛️ FrontEnd:** Developed using React.js, focusing on a responsive and intuitive interface. State is currently managed using React's useState and useEffect.
-**⚙️ BackEnd** Implements a RESTful API architecture using Node.js and Express, ensuring modular and maintainable code.
-**🛢 Database** The PostgreSQL schema is normalized, allowing for efficient storage and retrieval of movie-related data.
-<!-- **🐳 Deployment** The application is containerized using Docker, ensuring seamless deployment and scaling. -->
+### Deployment 
 
-## 📚 Database Schema
+**CI/CD**: `Render`, which is used to host the application code automatically deploys updated code when it detects changes in this repository. Currently there is no automatic quality assurance such as tests before the deployment.
+
+**Docker**: Containers are provided for both local development and potential deployments of the project. 
+
+**Terraform**: Infrastructure for various cloud providers is declared as code, allowing for integrations to CI/CD pipelines and version control. Production prototype is deployed using the configuration located in `terraform/render+neon`. The configuration located in `terraform/azure` is strictly theoretical as I could not apply it due to the limitations in my `Azure for students` subscription.
+
+### Quality Assurance
+
+**Testing**: Testing suite is small and does not ensure safe refactoring of the application, may be expanded in the future if active development continues. For testing the project uses `jest` on the frontend, and `chai` + `mocha` on the backend. 
+
+**Linters**: The project uses `ESlint` and it's `React` plugins for finding various common issues in the codebase. 
+
+**Static code analysis**: The project does not use any tools for static code analysis at the current moment.
+
+## Database Schema
 
 The PostgreSQL database schema consists of the following tables:
 
 ![database diagram](./db_diagram.PNG)
 
-## 🎨 UI Design
-The figma link for UI wireframe and pages layout:
+## Production Prototype Architecture Diagram
+
+![Architecture Diagram](./production_prototype_diagram.png)
+## UI Design
+UI wireframe and pages layout on figma:
 https://www.figma.com/design/MDSTBxhqlFrHQ6SiiiHXxm/Movie-App?node-id=8-6&node-type=canvas&t=F5E6Sr74waIKYnuX-0
 
-## 💭 How can it be improved?
+## Potential Features
 
-- **🔍 Search**: Implement a more advanced search feature, allowing users to search by actor, director, and more.
-- **🎬 Recommendations**: Implement a recommendation system based on user preferences and viewing history.
-- **🎨 Design**: Improve the UI/UX design, focusing on a more modern and visually appealing interface.
-- **🔐 Security**: Implement additional security features, such as two-factor authentication and encryption.
-- **🤝 Integration**: Integrate with other platforms, such as social media and streaming services.
-- **📝 Reviews**: Implement a more advanced review system, allowing users to rate movies based on different criteria.
-- **🌙 Dark Mode**: Implement a dark mode feature, allowing users to switch between light and dark themes.
+- Recommendation system based on user preferences and viewing history, using collected user statistics and behavior models.
+- Social media and streaming service integrations.
+- Advanced review system, allowing users to rate movies based on different criteria.
+- Dark mode toggle, allowing users to switch between light and dark themes.
 
 
-## 🚦 Running the Project
+## Running the Project locally
 To run the project in your local environment, follow these steps:
 
-1. 🧬 Clone the repository
-    ```sh
-    git clone https://github.com/Group-12-Org/Movie-App.git
-    ```
-2. 📂 Navigate to the project directory and Install required dependencies using 
-    ```sh
-    npm install
-    ```
-    or 
-    ```sh
-    yarn
-    ```
-3. 🔑 Set up the environment variables required for API keys and database configuration.
-4. 🗄️ Initialize the PostgreSQL database.
-5. 🚀 Run the development server by navigating to the server directory and using 
-    ``` sh
-    npm run devStart
-    ```
-    or 
-    ``` sh
-    yarn dev
-    ```
-   
-6. Run the application using
-    ``` sh
-    npm start
-    ```
+1. Clone the repository using git clone
+2. Run `npm install` on both `src/` and `server` folders. 
+3. Set up the environment variables according to .env.example files.
+4. Database is initialized for you if using the docker container. For local development container run `docker compose db -d`.
+5. Run the development server by navigating to the `server/` directory and using `npm run devStart`.
+6. Run the application by navigating to the `src/` directory and using `npm start`.
 7. Open `http://localhost:3000` to view the application.
-
 
 ## Testing the Project
 
@@ -112,8 +104,8 @@ and
 npm run test
 ```
 
-## 🎥 Demo/Preview
-https://purple-meadow-09333ff03.4.azurestaticapps.net/
+## Demo/Preview
+https://kinostation-production-frontend.onrender.com/
 
-## 📝 License
+## License
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more information.
