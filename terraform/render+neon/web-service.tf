@@ -4,6 +4,7 @@ resource "render_web_service" "backend" {
   region             = "singapore"
   start_command      = "npm start"
   pre_deploy_command = "echo 'hello world'"
+  root_directory     = "server"
   environment_id     = render_project.kinostation.environments["production"].id
   runtime_source = {
     native_runtime = {
@@ -30,9 +31,11 @@ resource "render_web_service" "backend" {
     JWT_SECRET_KEY = {
       value = var.jwt_key
     }
-    JWT_REFRESH_KEY = {
+    JWT_REFRESH_SECRET_KEY = {
       value = var.jwt_refresh_key
     }
-
+    APP_PORT = {
+      value = var.app_port
+    }
   }
 }
