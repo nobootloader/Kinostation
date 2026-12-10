@@ -21,7 +21,7 @@ variable "github_owner" {
   sensitive   = true
 }
 
-variable "react_app_tmdb_api_key" {
+variable "VITE_tmdb_api_key" {
   type      = string
   sensitive = true
 }
