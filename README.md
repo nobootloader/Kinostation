@@ -106,6 +106,11 @@ and
 ```sh
 npm run test
 ```
+## Deploying Infrastructure With Terraform
+1. Register and login with an account to Neon and Render
+2. Save your required account information to your environment according to [Neon](https://registry.terraform.io/providers/neondatabase/neon/latest/docs) and [Render](https://registry.terraform.io/providers/render-oss/render/latest/docs) Terraform providers.
+3. Run `terraform apply -var-file=secrets.tfvars`
+4. Review the information and type in "yes"
 
 ## Demo/Preview
 https://kinostation-production-frontend.onrender.com/
