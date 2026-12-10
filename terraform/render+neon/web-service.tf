@@ -24,5 +24,15 @@ resource "render_web_service" "backend" {
     NODE_ENV = {
       value = var.environment
     }
+    TMDB_API_KEY = {
+      value = var.tmdb_api_key
+    }
+    JWT_SECRET_KEY = {
+      value = var.jwt_key
+    }
+    JWT_REFRESH_KEY = {
+      value = var.jwt_refresh_key
+    }
+
   }
 }

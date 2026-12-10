@@ -24,7 +24,7 @@ variable "database_url" {
   default   = "example.com"
 }
 
-variable "react_app_tmdb_api_key" {
+variable "tmdb_api_key" {
   description = "TMDB API key"
   type        = string
   sensitive   = true
@@ -38,4 +38,16 @@ variable "database_connection_string" {
 variable "prefix" {
   description = "Service prefix for resources"
   default     = "kinostation"
+}
+
+variable "jwt_key" {
+  description = "JWT signing secret"
+  type        = string
+  sensitive   = true
+}
+
+variable "jwt_refresh_key" {
+  description = "JWT refresh signing secret"
+  type        = string
+  sensitive   = true
 }
