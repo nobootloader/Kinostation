@@ -84,11 +84,23 @@ https://www.figma.com/design/MDSTBxhqlFrHQ6SiiiHXxm/Movie-App?node-id=8-6&node-t
 To run the project in your local environment, follow these steps:
 
 1. Clone the repository using git clone
-2. Run `npm install` on both `src/` and `server` folders. 
-3. Set up the environment variables according to .env.example files.
-4. Database is initialized for you if using the docker container. For local development container run `docker compose db -d`.
-5. Run the development server by navigating to the `server/` directory and using `npm run devStart`.
-6. Run the application by navigating to the `src/` directory and using `npm start`.
+2. Run the following command on both `src/` and `server` folders.
+```sh
+npm install
+```
+3. Set up the environment variables according to `.env.example` files.
+4. Database is initialized for you if using the docker container. For a local development container run:
+```sh
+docker compose db -d
+```
+5. Run the development server by navigating to the `server/` directory and using:
+```sh
+npm run devStart
+```
+6. Run the application by navigating to the `src/` directory and using:
+```sh
+npm start
+```
 7. Open `http://localhost:3000` to view the application.
 
 ## Testing the Project
@@ -110,8 +122,11 @@ npm run test
 1. Register and login with an account to Neon and Render
 2. Save your required account information to your environment according to [Neon](https://registry.terraform.io/providers/neondatabase/neon/latest/docs) and [Render](https://registry.terraform.io/providers/render-oss/render/latest/docs) Terraform providers.
 3. Fill the required environment variables according to `secrets.tfvars.example`
-4. Run `terraform apply -var-file=secrets.tfvars`
-5. Review the information and type in "yes"
+4. Run the following command:
+```sh
+terraform apply -var-file=secrets.tfvars
+```
+5. Review the information and type in "yes" after confirming that everything looks correct.
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more information.
